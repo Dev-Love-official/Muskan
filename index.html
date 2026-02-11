@@ -1,0 +1,783 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muskan 💖 Valentine</title>
+
+  <style>
+    :root{
+      --bg1:#fff0f6;
+      --bg2:#f7f0ff;
+      --pink:#ff4d8d;
+      --pink2:#ff77aa;
+      --violet:#8f56ff;
+      --ink:#2a2a2a;
+      --card:#ffffffcc;
+      --shadow: 0 14px 40px rgba(0,0,0,.12);
+      --radius: 22px;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: ui-rounded, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--ink);
+      overflow-x:hidden;
+      background:
+        radial-gradient(1200px 600px at 20% 10%, var(--bg2), transparent),
+        radial-gradient(1200px 600px at 80% 20%, var(--bg1), transparent),
+        linear-gradient(135deg, #fff7fb, #f5f3ff);
+      min-height:100vh;
+    }
+
+    /* Floating hearts */
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow:hidden;
+      z-index: 0;
+    }
+    .heart{
+      position:absolute;
+      width:16px; height:16px;
+      background: var(--pink);
+      transform: rotate(45deg);
+      opacity:.14;
+      animation: floatUp linear infinite;
+      filter: blur(.2px);
+    }
+    .heart:before,.heart:after{
+      content:"";
+      position:absolute;
+      width:16px; height:16px;
+      background: var(--pink);
+      border-radius:50%;
+    }
+    .heart:before{ left:-8px; top:0; }
+    .heart:after{ top:-8px; left:0; }
+    @keyframes floatUp {
+      from { transform: translateY(110vh) rotate(45deg); }
+      to   { transform: translateY(-20vh) rotate(45deg); }
+    }
+
+    /* Layout */
+    .wrap{
+      position:relative;
+      z-index:1;
+      max-width:1050px;
+      margin:0 auto;
+      padding:28px 16px 60px;
+      animation: pageIn .55s ease both;
+    }
+    @keyframes pageIn{
+      from{ opacity:0; transform: translateY(10px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:14px;
+      flex-wrap:wrap;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:999px;
+      background:#ffffffb8;
+      backdrop-filter: blur(10px);
+      border:1px solid rgba(255,77,141,.18);
+      box-shadow: 0 10px 30px rgba(255,77,141,.08);
+      font-weight:800;
+    }
+    .pill small{ opacity:.75; font-weight:900; }
+
+    .hero{
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    @media (max-width:900px){
+      .hero{ grid-template-columns:1fr; }
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid rgba(0,0,0,.06);
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+      backdrop-filter: blur(10px);
+      animation: floatCard 3.4s ease-in-out infinite;
+    }
+    .hero .card:nth-child(1){ animation-delay:.0s; }
+    .hero .card:nth-child(2){ animation-delay:.4s; }
+
+    @keyframes floatCard{
+      0%,100%{ transform: translateY(0); }
+      50%{ transform: translateY(-2px); }
+    }
+
+    h1{
+      margin:0 0 8px;
+      font-size: clamp(26px, 3vw, 42px);
+      line-height:1.06;
+      letter-spacing:-.6px;
+    }
+    .subtitle{
+      margin:0;
+      opacity:.82;
+      font-size: 15.5px;
+      line-height:1.5;
+    }
+
+    .valentineBox{
+      position:relative;
+      overflow:hidden;
+    }
+    .sparkle{
+      position:absolute;
+      inset:-40px -40px auto auto;
+      width:160px;
+      height:160px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.65), transparent 55%),
+        radial-gradient(circle at 70% 70%, rgba(255,255,255,.35), transparent 60%);
+      opacity:.55;
+      transform: rotate(18deg);
+      pointer-events:none;
+      animation: sparkleMove 4s ease-in-out infinite;
+    }
+    @keyframes sparkleMove{
+      0%,100%{ transform: rotate(18deg) translateY(0); }
+      50%{ transform: rotate(18deg) translateY(8px); }
+    }
+
+    .btnRow{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-top:12px;
+    }
+
+    button{
+      cursor:pointer;
+      border:none;
+      border-radius:16px;
+      padding:12px 18px;
+      font-size:16px;
+      font-weight:900;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .btnYes{
+      background: linear-gradient(135deg, var(--pink), #ff2f76);
+      color:white;
+      box-shadow: 0 14px 28px rgba(255,77,141,.25);
+      transform: scale(1);
+      position:relative;
+      overflow:hidden;
+    }
+    .btnYes:after{
+      content:"";
+      position:absolute;
+      inset:-60% -40%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
+      transform: rotate(25deg);
+      animation: shine 3.2s infinite;
+    }
+    @keyframes shine{
+      0%{ transform: translateX(-120%) rotate(25deg); opacity:.0; }
+      20%{ opacity:.6; }
+      45%{ transform: translateX(120%) rotate(25deg); opacity:.0; }
+      100%{ opacity:0; }
+    }
+    .btnYes:hover{ transform: scale(1.04); }
+
+    .btnNo{
+      background: #ffffff;
+      border:1px solid rgba(0,0,0,.12);
+      box-shadow: 0 10px 20px rgba(0,0,0,.08);
+    }
+    .btnNo:hover{ transform: translateY(-1px); }
+
+    .tiny{
+      font-size:13px;
+      opacity:.8;
+      margin:8px 0 0;
+    }
+
+    /* Photo */
+    .photoCard{ display:flex; flex-direction:column; gap:10px; }
+    .photo{
+      width:100%;
+      aspect-ratio: 4/4.2;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255,77,141,.16), rgba(143,86,255,.14));
+      overflow:hidden;
+      border:1px solid rgba(0,0,0,.06);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+    }
+    .photo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transform: scale(1.02);
+      animation: softZoom 10s ease-in-out infinite;
+    }
+    @keyframes softZoom{
+      0%,100%{ transform: scale(1.02); }
+      50%{ transform: scale(1.06); }
+    }
+    .photoOverlay{
+      position:absolute;
+      bottom:10px; left:10px;
+      background:#ffffffc8;
+      border:1px solid rgba(0,0,0,.08);
+      backdrop-filter: blur(10px);
+      border-radius: 999px;
+      padding:8px 12px;
+      font-weight:900;
+      box-shadow: 0 10px 20px rgba(0,0,0,.08);
+    }
+
+    /* Sections */
+    .grid2{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:18px;
+    }
+    @media (max-width:900px){
+      .grid2{ grid-template-columns:1fr; }
+    }
+
+    /* Envelope */
+    .envelopeWrap{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      align-items:flex-start;
+    }
+    .envelope{
+      width: 240px;
+      height: 150px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #ff7fb0, #ff4d8d);
+      position:relative;
+      box-shadow: 0 18px 30px rgba(255,77,141,.25);
+      cursor:pointer;
+      border: 1px solid rgba(255,255,255,.55);
+      overflow:hidden;
+      transform: translateZ(0);
+      transition: transform .18s ease;
+      animation: envelopeWiggle 3.4s ease-in-out infinite;
+    }
+    @keyframes envelopeWiggle{
+      0%,100%{ transform: rotate(0deg); }
+      50%{ transform: rotate(.6deg); }
+    }
+    .envelope:hover{ transform: translateY(-2px) rotate(-.4deg); }
+
+    .envFlap{
+      position:absolute;
+      inset:auto 0 50% 0;
+      height: 92px;
+      background: rgba(255,255,255,.25);
+      clip-path: polygon(0 0, 50% 70%, 100% 0, 100% 100%, 0 100%);
+      transform-origin: top;
+      transition: transform .35s ease;
+    }
+    .envHeart{
+      position:absolute;
+      width:26px;height:26px;
+      left:50%; top:58%;
+      transform: translate(-50%,-50%) rotate(45deg);
+      background:#fff;
+      border-radius:6px;
+      opacity:.95;
+    }
+    .envHeart:before,.envHeart:after{
+      content:"";
+      position:absolute;
+      width:26px;height:26px;
+      background:#fff;
+      border-radius:50%;
+    }
+    .envHeart:before{ left:-13px; top:0; }
+    .envHeart:after{ top:-13px; left:0; }
+
+    /* Gifts */
+    .giftTopText{
+      margin: 0 0 12px;
+      padding:10px 12px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(255,77,141,.12), rgba(143,86,255,.10));
+      border: 1px solid rgba(255,77,141,.22);
+      font-weight:800;
+    }
+
+    .gifts{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+    }
+    @media (max-width:700px){
+      .gifts{ grid-template-columns:1fr; }
+    }
+
+    .gift{
+      border-radius:18px;
+      padding:14px;
+      background:#ffffffc8;
+      border:1px solid rgba(0,0,0,.06);
+      box-shadow: 0 12px 26px rgba(0,0,0,.10);
+      cursor:pointer;
+      transition: transform .18s ease, box-shadow .18s ease;
+      position:relative;
+      overflow:hidden;
+      animation: giftIn .6s ease both;
+    }
+    .gift:nth-child(1){ animation-delay:.05s; }
+    .gift:nth-child(2){ animation-delay:.15s; }
+    .gift:nth-child(3){ animation-delay:.25s; }
+
+    @keyframes giftIn{
+      from{ opacity:0; transform: translateY(10px) scale(.98); }
+      to{ opacity:1; transform: translateY(0) scale(1); }
+    }
+
+    /* Shine sweep on gifts */
+    .gift:before{
+      content:"";
+      position:absolute;
+      top:-30%;
+      left:-60%;
+      width:80%;
+      height:160%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
+      transform: rotate(20deg);
+      opacity:0;
+    }
+    .gift:hover:before{
+      opacity:1;
+      animation: giftShine .9s ease;
+    }
+    @keyframes giftShine{
+      from{ left:-60%; }
+      to{ left:120%; }
+    }
+
+    .gift:hover{
+      transform: translateY(-4px) rotate(-.2deg);
+      box-shadow: 0 18px 34px rgba(0,0,0,.12);
+    }
+
+    .gift h3{ margin:0 0 6px; }
+    .gift p{ margin:0; font-size:13px; opacity:.75; }
+
+    .giftIcon{
+      font-size:34px;
+      margin-bottom:8px;
+      animation: pulseIcon 2s infinite;
+      display:inline-block;
+    }
+    @keyframes pulseIcon {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.14) rotate(1deg); }
+      100% { transform: scale(1); }
+    }
+
+    /* Tiny animated sparkle */
+    .spark{
+      position:absolute;
+      right:10px;
+      top:10px;
+      font-size:16px;
+      opacity:.7;
+      animation: sparkPop 1.6s infinite;
+    }
+    @keyframes sparkPop{
+      0%,100%{ transform: scale(1); opacity:.55; }
+      50%{ transform: scale(1.3); opacity:1; }
+    }
+
+    /* YES screen */
+    .yesScreen{
+      display:none;
+      margin-top:12px;
+      padding:14px;
+      border-radius: 18px;
+      border:1px dashed rgba(255,77,141,.45);
+      background: rgba(255,77,141,.08);
+      animation: popIn .28s ease both;
+    }
+    @keyframes popIn{
+      from{ transform: scale(.97); opacity:.6; }
+      to{ transform: scale(1); opacity:1; }
+    }
+
+    /* Modal */
+    .modalOverlay{
+      position:fixed;
+      inset:0;
+      background: rgba(0,0,0,.4);
+      backdrop-filter: blur(6px);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      z-index: 50;
+    }
+    .modal{
+      width:min(720px, 100%);
+      background:#fff;
+      border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(0,0,0,.25);
+      border:1px solid rgba(0,0,0,.08);
+      overflow:hidden;
+      animation: pop .22s ease;
+    }
+    @keyframes pop{
+      from{ transform: scale(.95); opacity:.6; }
+      to{ transform: scale(1); opacity:1; }
+    }
+    .modalHead{
+      padding:14px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      background: linear-gradient(135deg, rgba(255,77,141,.14), rgba(143,86,255,.12));
+    }
+    .modalHead strong{ font-size:16px; }
+    .closeBtn{
+      background:#fff;
+      border:1px solid rgba(0,0,0,.12);
+      padding:10px 14px;
+      border-radius: 14px;
+      font-weight:900;
+    }
+    .modalBody{
+      padding:16px;
+      line-height:1.6;
+    }
+
+    .footerNote{
+      margin-top:18px;
+      text-align:center;
+      opacity:.7;
+      font-size:13px;
+    }
+
+    /* Confetti hearts (on YES click) */
+    .burst{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:60;
+    }
+    .burst span{
+      position:absolute;
+      font-size:18px;
+      animation: burstFly 1.2s ease forwards;
+      opacity:0;
+    }
+    @keyframes burstFly{
+      0%{ transform: translate(0,0) scale(.8); opacity:0; }
+      15%{ opacity:1; }
+      100%{ transform: translate(var(--x), var(--y)) scale(1.1); opacity:0; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hearts" id="hearts"></div>
+  <div class="burst" id="burst"></div>
+
+  <div class="wrap">
+    <div class="topbar">
+      <div class="pill">💖 <span>Muskan’s Valentine</span> <small>by Love</small></div>
+      <div class="pill">✨ <span>cute • cheeky • forever</span></div>
+    </div>
+
+    <div class="hero">
+      <section class="card valentineBox">
+        <div class="sparkle"></div>
+
+        <h1>Muskan… will you be my Valentine? 💘</h1>
+        <p class="subtitle">
+          Official invite from your long-distance troublemaker 😌<br>
+          P.S. Clicking “NO” is just a test… don’t fail it 😭😂
+        </p>
+
+        <div class="btnRow">
+          <button class="btnYes" id="yesBtn">YES! 💗</button>
+          <button class="btnNo" id="noBtn">No 🙃</button>
+        </div>
+
+        <p class="tiny" id="noHint">Tip: NO is not an option 😌</p>
+
+        <div class="yesScreen" id="yesScreen">
+          <h2>Good choice, babu 😌🎉</h2>
+          <p>
+            You just unlocked <b>unlimited hugs, kisses & cuddles</b> (redeemable soon 😉).<br><br>
+            Now you’re stuck with me forever ♾️
+          </p>
+        </div>
+      </section>
+
+      <aside class="card photoCard">
+        <h2 style="margin:0 0 8px;">My favourite view 😌📸</h2>
+
+        <div class="photo" id="photoBox">
+          <!-- IMPORTANT: match exact file name -->
+          <img src="muskan.jpeg" alt="Muskan" id="muskanImg">
+          <div class="photoOverlay">Muskan ✨</div>
+        </div>
+
+        <p class="subtitle" style="margin:0;">
+          You’re cute, you’re smart… and you still act like you’re not 😄
+        </p>
+        <p class="tiny" style="margin:0;">
+        </p>
+      </aside>
+    </div>
+
+    <div class="grid2">
+      <section class="card">
+        <h2 style="margin:0 0 10px;">💌 A secret note for you</h2>
+        <p class="subtitle" style="margin:0 0 12px;">Click the envelope to open it…</p>
+
+        <div class="envelopeWrap">
+          <div class="envelope" id="envelope">
+            <div class="envFlap" id="envFlap"></div>
+            <div class="envHeart"></div>
+          </div>
+          <p class="tiny" style="margin:0;">(Warning: may cause smiling + blushing 😌)</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 style="margin:0 0 10px;">🎁 3 cute gifts for you</h2>
+        <p class="giftTopText">Pick one, open it… and don’t act shy 😌✨</p>
+
+        <div class="gifts">
+          <div class="gift" data-gift="1">
+            <div class="spark">✨</div>
+            <div class="giftIcon">💌✨</div>
+            <h3>Love Letter</h3>
+            <p>Soft & heartfelt (you’ll smile).</p>
+          </div>
+
+          <div class="gift" data-gift="2">
+            <div class="spark">💗</div>
+            <div class="giftIcon">🍓🧁</div>
+            <h3>Sweet Surprise</h3>
+            <p>Because you’re sweeter.</p>
+          </div>
+
+          <div class="gift" data-gift="3">
+            <div class="spark">🧸</div>
+            <div class="giftIcon">🧸💞</div>
+            <h3>Hug Mode</h3>
+            <p>Emergency cuddle activated.</p>
+          </div>
+        </div>
+
+        <p class="tiny" style="margin-top:12px;">
+          P.S. If you open all 3… you owe me one HD selfie 😜
+        </p>
+      </section>
+    </div>
+
+    <p class="footerNote">Made with love + teasing energy 😌💗</p>
+  </div>
+
+  <!-- Modal -->
+  <div class="modalOverlay" id="modalOverlay">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modalHead">
+        <strong id="modalTitle">Title</strong>
+        <button class="closeBtn" id="closeModal">Close ✖</button>
+      </div>
+      <div class="modalBody" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // PHOTO FIX: if image path wrong, show a helpful message (no crash)
+    const muskanImg = document.getElementById("muskanImg");
+    muskanImg.addEventListener("error", () => {
+      const box = document.getElementById("photoBox");
+      box.innerHTML = `
+        <div style="padding:16px;text-align:center;opacity:.9;line-height:1.45;">
+          Image not loading 😭<br><br>
+          Put her photo here exactly: <b>assets/Muskan.jpeg</b><br>
+          (GitHub Pages is case-sensitive)
+        </div>`;
+    });
+
+    // Floating hearts
+    const heartsWrap = document.getElementById("hearts");
+    function makeHeart(){
+      const h = document.createElement("div");
+      h.className = "heart";
+      const size = 10 + Math.random() * 18;
+      h.style.width = size + "px";
+      h.style.height = size + "px";
+      h.style.left = (Math.random() * 100) + "vw";
+      h.style.animationDuration = (7 + Math.random() * 9) + "s";
+      h.style.opacity = (0.08 + Math.random() * 0.18);
+      heartsWrap.appendChild(h);
+      setTimeout(() => h.remove(), 17000);
+    }
+    for(let i=0;i<18;i++) setTimeout(makeHeart, i*450);
+    setInterval(makeHeart, 650);
+
+    // Modal helpers
+    const modalOverlay = document.getElementById("modalOverlay");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody  = document.getElementById("modalBody");
+    const closeModalBtn = document.getElementById("closeModal");
+
+    function openModal(title, html){
+      modalTitle.textContent = title;
+      modalBody.innerHTML = html;
+      modalOverlay.style.display = "flex";
+    }
+    function closeModal(){
+      modalOverlay.style.display = "none";
+    }
+    closeModalBtn.addEventListener("click", closeModal);
+    modalOverlay.addEventListener("click", (e) => { if(e.target === modalOverlay) closeModal(); });
+    window.addEventListener("keydown", (e) => { if(e.key === "Escape") closeModal(); });
+
+    // Confetti hearts burst
+    const burst = document.getElementById("burst");
+    function heartBurst(){
+      const icons = ["💗","💖","💘","✨","🧸","🍓"];
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+      for(let i=0;i<22;i++){
+        const s = document.createElement("span");
+        s.textContent = icons[Math.floor(Math.random()*icons.length)];
+        s.style.left = cx + "px";
+        s.style.top  = cy + "px";
+        const x = (Math.random()*520 - 260) + "px";
+        const y = (Math.random()*520 - 260) + "px";
+        s.style.setProperty("--x", x);
+        s.style.setProperty("--y", y);
+        s.style.opacity = "1";
+        burst.appendChild(s);
+        setTimeout(()=>s.remove(), 1300);
+      }
+    }
+
+    // YES / NO logic
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn  = document.getElementById("noBtn");
+    const yesScreen = document.getElementById("yesScreen");
+    const noHint = document.getElementById("noHint");
+
+    let yesScale = 1;
+    let noCount = 0;
+
+    function nudgeNoButton(){
+      const dx = (Math.random() * 140) - 70;
+      const dy = (Math.random() * 50) - 25;
+      noBtn.style.transform = `translate(${dx}px, ${dy}px)`;
+      setTimeout(() => noBtn.style.transform = "translate(0px,0px)", 300);
+    }
+
+    noBtn.addEventListener("click", () => {
+      noCount++;
+      yesScale += 0.18;
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      const hints = [
+        "Tip: NO is not an option 😌",
+        "Try again… 😭😂",
+        "Muskan please… don’t be dramatic 😜",
+        "Ok I’ll bribe you with chocolates 🍫",
+        "No button is lying… don’t trust it 😈",
+        "YES button is getting stronger 💪💗"
+      ];
+      noHint.textContent = hints[Math.min(noCount, hints.length-1)];
+      nudgeNoButton();
+    });
+
+    yesBtn.addEventListener("click", () => {
+      yesScreen.style.display = "block";
+      heartBurst();
+      openModal(
+        "✅ Valentine Accepted",
+        `<p><b>Muskan</b>, you just made my day 😌💗</p>
+         <p>Now it’s official: you’re my Valentine.<br>
+         Also… you’re not allowed to change your mind 😈</p>
+         <p class="tiny">P.S. Now I want daily snaps… HD only 😜</p>`
+      );
+    });
+
+    // Envelope
+    const envelope = document.getElementById("envelope");
+    const envFlap = document.getElementById("envFlap");
+
+    envelope.addEventListener("click", () => {
+      envFlap.style.transform = "rotateX(180deg)";
+      setTimeout(() => {
+        openModal(
+          "💌 A secret note",
+          `<p><b>Muskan 🌸</b></p>
+           <p>I like the way you’re you — soft heart, strong mind… and a little moody too 😄</p>
+           <p>Even with distance, I’m always with you: cheering, teasing a little, loving a lot 😌</p>
+           <p><b>And yes…</b> I’m proud of you. Always.</p>
+           <p style="margin-top:10px;"><b>– Love</b> 💗</p>`
+        );
+        setTimeout(() => envFlap.style.transform = "rotateX(0deg)", 650);
+      }, 260);
+    });
+
+    // Gifts
+    const giftData = {
+      1: {
+        title: "💌✨ Love Letter Gift",
+        body: `<p>Okay listen… you’re my favourite person 😌</p>
+               <p>I love your vibe, your smile, and the way you act tough but you’re actually soft inside.</p>
+               <p class="tiny">Also… stop being so cute. It’s illegal 😭😂</p>`
+      },
+      2: {
+        title: "🍓🧁 Sweet Surprise Gift",
+        body: `<p>Chocolate + dessert delivery pending 🍫😄</p>
+               <p>You’re sweeter than any dessert, so I’m already addicted 😭😂</p>
+               <p class="tiny">Now say YES again… just for fun 😈</p>`
+      },
+      3: {
+        title: "🧸💞 Hug Mode Gift",
+        body: `<p>Emergency hug protocol activated 🧸💗</p>
+               <p>Close your eyes and imagine the tightest hug ever.</p>
+               <p class="tiny">Real hugs coming soon… no refunds 😈</p>`
+      }
+    };
+
+    document.querySelectorAll(".gift").forEach(g => {
+      g.addEventListener("click", () => {
+        const id = g.getAttribute("data-gift");
+        openModal(giftData[id].title, giftData[id].body);
+      });
+    });
+  </script>
+</body>
+</html>
